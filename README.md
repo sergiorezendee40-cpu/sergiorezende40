@@ -24,7 +24,7 @@ Nos últimos meses, mergulhei de cabeça no estudo de testes e automação. Dese
 
 Mais do que aprender ferramentas, eu me apaixonei pelo propósito do QA: garantir que o software entregue valor real ao usuário, com qualidade, confiabilidade e uma excelente experiência.
 
-Acredito que minha experiência anterior (se tiver) me trouxe habilidades como comunicação clara, trabalho em equipe, organização e gestão de prazos – competências essenciais para um QA.
+Acredito que minha experiência anterior na área de operação em supervisório, me trouxe habilidades como comunicação clara, trabalho em equipe, organização e gestão de prazos – competências essenciais para um QA.
 
 Agora, estou pronto para dar o próximo passo: conquistar minha primeira oportunidade em uma empresa que valorize qualidade e inovação.
 
