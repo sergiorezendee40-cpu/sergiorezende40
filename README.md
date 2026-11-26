@@ -12,6 +12,9 @@ new pagina/
 ├── assets/
 │   ├── hero-jersey.jpg # Visual principal da camisa ORDEM Pro-Spec V4
 │   └── fabric-tech.jpg # Macro da malha AeroDry-3D e costura termoselada
+├── tests/
+│   ├── landing-structure.test.js # Validação dos 8 blocos, tokens ORDEM, CSS 360° e assets
+│   └── interactive-logic.test.js # Testes unitários da lógica JS (kits, reserva e modais)
 ├── Template.html       # Referência base do ORDEM Design System
 ├── SKILL.md            # Diretrizes da arquitetura de copywriting em 8 blocos
 └── README.md           # Documentação do projeto
@@ -53,6 +56,21 @@ npx serve . -l 8080
 ```
 
 Depois acesse `http://localhost:8080`.
+
+---
+
+## Testes Unitários
+
+O projeto conta com testes unitários nativos em Node.js (`node:test` + `node:assert/strict`), sem dependências externas:
+
+- `tests/landing-structure.test.js`: valida a presença dos 8 blocos obrigatórios, tokens de cor do ORDEM Design System, efeito 360° (`3.2s ease-in-out`) e integridade das imagens em `assets/`.
+- `tests/interactive-logic.test.js`: testa em sandbox a sincronização de cor e tamanho, troca de kits com recálculo de preços, confirmação de reserva (`confirmReservation`) e abertura/fechamento dos modais.
+
+Para executar a suíte completa:
+
+```bash
+node --test tests/*.test.js
+```
 
 ---
 
