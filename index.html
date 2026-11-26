@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORDEM PRO-SPEC V4 — Camisas Esportivas de Alta Performance</title>
+  <meta name="description"
+    content="Camisa esportiva ORDEM Pro-Spec V4 com malha AeroDry-3D 118g e costura termoselada. Treine até 4°C mais seco sem peso de suor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg: #05070A;
+      --color-surface: #0A0E16;
+      --color-surface-2: #161C2C;
+      --color-surface-3: #1E293B;
+      --color-border: rgba(255, 255, 255, 0.10);
+      --color-text: #D3E3FF;
+      --color-text-muted: #8AA3C6;
+      --color-text-dark: #556B8A;
+      --color-warm-dark: #334155;
+      --color-accent: #00A1FF;
+      --color-accent-hover: #D3E3FF;
+      --color-accent-dark: #0040FF;
+      --color-accent-gradient: linear-gradient(135deg, #0040FF 0%, #00A1FF 47%, #D3E3FF 100%);
+      --color-border-warm: rgba(0, 161, 255, 0.25);
+      --color-success: #28C840;
+      --color-info: #22D3EE;
+      --color-processing: #F97316;
+      --color-error: #FF5F57;
+      --color-warm: #FAF9F5;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      --shadow-sm: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+      --shadow-md: rgba(0, 0, 0, 0.05) 0 1px 0, rgba(0, 0, 0, 0.10) 0 4px 4px,
+        rgba(0, 0, 0, 0.15) 0 10px 10px, rgba(0, 0, 0, 0.10) 0 -1px 0 inset;
+      --shadow-lg: rgba(0, 0, 0, 0.15) 0px 40px 80px 0px;
+      --shadow-glow: rgba(0, 161, 255, 0.22) 0px 0px 24px 0px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCANLINES / TEXTURE ─────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      background: repeating-linear-gradient(0deg,
+          rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px, transparent 2px);
+    }
+
+    /* ─── TOP NAV ─────────────────────────────────── */
+    .topnav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: rgba(0, 0, 0, 0.85);
+      border-bottom: 1px solid var(--color-border);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      z-index: 100;
+      padding: 0 24px;
+    }
+
+    .topnav-inner {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .topnav-logo {
+      padding-right: 20px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--color-text);
+      border-right: 1px solid var(--color-border);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .topnav-logo span {
+      color: var(--color-accent);
+    }
+
+    .topnav-badge {
+      margin-left: 12px;
+      padding: 2px 8px;
+      border: 1px solid var(--color-border);
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .topnav-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-success);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .topnav-links {
+      display: none;
+      align-items: center;
+      height: 100%;
+      margin-left: auto;
+      border-left: 1px solid var(--color-border);
+    }
+
+    .topnav-link {
+      padding: 0 16px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      border-right: 1px solid var(--color-border);
+      transition: color 0.15s, background 0.15s;
+      text-transform: uppercase;
+    }
+
+    .topnav-link:hover {
+      color: var(--color-text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .topnav-cta {
+      padding: 0 18px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      background: var(--color-accent-gradient);
+      color: #000 !important;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: opacity 0.15s;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .topnav-cta:hover {
+      opacity: 0.9;
+    }
+
+    @media (min-width: 960px) {
+      .topnav-links {
+        display: flex;
+      }
+      .topnav-cta {
+        margin-left: 0;
+      }
+    }
+
+    /* ─── LAYOUT ──────────────────────────────────── */
+    .main {
+      padding-top: 44px;
+    }
+
+    .section {
+      padding: 64px 24px;
+      border-bottom: 1px solid var(--color-border);
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .section-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: 0.1em;
+      font-family: var(--font-mono);
+      border: 1px solid var(--color-border-warm);
+      padding: 2px 7px;
+      background: rgba(0, 161, 255, 0.05);
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-left: auto;
+      font-family: var(--font-mono);
+    }
+
+    /* ─── BUTTONS ─────────────────────────────────── */
+    .btn-primary {
+      background: var(--color-accent-gradient);
+      color: #000;
+      border: none;
+      padding: 13px 26px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: opacity 0.15s, box-shadow 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+      padding: 13px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: border-color 0.15s, background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+      background: rgba(0, 161, 255, 0.05);
+    }
+
+    /* ─── BLOCK 01: HERO ──────────────────────────── */
+    .hero {
+      position: relative;
+      padding: 56px 24px 64px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 75% 45%,
+          rgba(0, 64, 255, 0.18) 0%,
+          rgba(0, 161, 255, 0.08) 40%,
+          transparent 70%),
+        radial-gradient(ellipse 35% 50% at 75% 45%,
+          rgba(0, 161, 255, 0.22) 0%,
+          transparent 65%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 1) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .hero-layout {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding: 4px 10px;
+      border: 1px solid var(--color-border);
+      background: rgba(10, 14, 22, 0.8);
+    }
+
+    .hero-status .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-success);
+      animation: pulse 2s infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 64px);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -2.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .dim {
+      background: var(--color-accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      font-family: var(--font-mono);
+      border-left: 2px solid var(--color-accent);
+      padding-left: 14px;
+    }
+
+    .hero-sub strong {
+      color: var(--color-text);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 18px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .hero-meta-item {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-meta-item::before {
+      content: '■';
+      color: var(--color-accent);
+      font-size: 7px;
+    }
+
+    .hero-meta-item.stars::before {
+      content: '★';
+      color: var(--color-processing);
+      font-size: 11px;
+    }
+
+    /* Hero Stage / Product Showcase */
+    .hero-stage {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--color-surface-2);
+      border-bottom: 1px solid var(--color-border);
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stage-status {
+      color: var(--color-info);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stage-status .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-info);
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      background: var(--color-bg);
+      overflow: hidden;
+      aspect-ratio: 4 / 4.2;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 3.2s ease-in-out;
+    }
+
+    .hero-img-wrap:hover img {
+      transform: rotateY(360deg) scale(1.03);
+    }
+
+    .hero-rotate-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(5, 7, 10, 0.85);
+      border: 1px solid var(--color-border-warm);
+      padding: 3px 8px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-accent);
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+
+    .hero-img-wrap:hover .hero-rotate-hint {
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--color-border);
+      background: var(--color-surface-2);
+    }
+
+    .telemetry-cell {
+      padding: 12px 14px;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .telemetry-cell:last-child {
+      border-right: none;
+    }
+
+    .telemetry-label {
+      font-size: 9px;
+      font-family: var(--font-mono);
+      color: var(--color-text-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .telemetry-val {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--color-text);
+    }
+
+    .telemetry-val span {
+      color: var(--color-accent);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    /* ─── BLOCK 02: SUCCESS / QUICK LOCK ──────────── */
+    .success-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .success-grid {
+        grid-template-columns: 1fr 1.1fr;
+      }
+    }
+
+    .lock-panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 24px;
+    }
+
+    .panel-tag {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spec-chip {
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      padding: 7px 12px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-transform: uppercase;
+    }
+
+    .spec-chip:hover {
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    .spec-chip.active {
+      border-color: var(--color-accent);
+      background: rgba(0, 161, 255, 0.14);
+      color: var(--color-text);
+    }
+
+    .spec-input {
+      width: 100%;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .spec-input:focus {
+      border-color: var(--color-accent);
+    }
+
+    .success-panel {
+      background: var(--color-surface-2);
+      border: 1px solid rgba(40, 200, 64, 0.35);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .success-panel.confirmed {
+      border-color: var(--color-success);
+      box-shadow: 0 0 28px rgba(40, 200, 64, 0.14);
+    }
+
+    .success-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .success-check {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border: 1px solid rgba(40, 200, 64, 0.5);
+      background: rgba(40, 200, 64, 0.10);
+      color: var(--color-success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .success-kicker {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-success);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .success-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-transform: uppercase;
+      letter-spacing: -0.2px;
+    }
+
+    .deliverable-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 14px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+
+    .deliverable-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--color-text);
+    }
+
+    .deliverable-list li .chk {
+      color: var(--color-success);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .success-footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+    }
+
+    /* ─── BLOCK 03: PROBLEM-AGITATE ───────────────── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .problem-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .problem-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 24px;
+      transition: border-color 0.15s;
+    }
+
+    .problem-card:hover {
+      border-color: var(--color-error);
+    }
+
+    .problem-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-error);
+      border: 1px solid rgba(255, 95, 87, 0.35);
+      background: rgba(255, 95, 87, 0.06);
+      padding: 2px 8px;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .problem-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.2px;
+      margin-bottom: 10px;
+    }
+
+    .problem-card p {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    .problem-card strong {
+      color: var(--color-text);
+    }
+
+    .agitate-box {
+      background: var(--color-surface-2);
+      border: 1px solid rgba(255, 95, 87, 0.35);
+      border-left: 3px solid var(--color-error);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .agitate-label {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-error);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .agitate-box p {
+      font-size: 14px;
+      color: var(--color-text);
+      line-height: 1.7;
+    }
+
+    .pivot-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--color-border-warm);
+      background: var(--color-surface);
+    }
+
+    @media (min-width: 820px) {
+      .pivot-panel {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .pivot-copy {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pivot-copy h3 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .pivot-copy h3 span {
+      color: var(--color-accent);
+    }
+
+    .pivot-copy p {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-bottom: 18px;
+    }
+
+    .pivot-media {
+      position: relative;
+      min-height: 240px;
+      border-top: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+
+    @media (min-width: 820px) {
+      .pivot-media {
+        border-top: none;
+        border-left: 1px solid var(--color-border);
+      }
+    }
+
+    .pivot-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pivot-media-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(5, 7, 10, 0.88);
+      border: 1px solid var(--color-border-warm);
+      padding: 4px 10px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-accent);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── BLOCK 04: VALUE STACK ───────────────────── */
+    .kit-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .kit-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .kit-tab {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--color-text);
+      font-family: var(--font);
+      transition: border-color 0.15s, background 0.15s;
+      position: relative;
+    }
+
+    .kit-tab:hover {
+      border-color: var(--color-accent);
+    }
+
+    .kit-tab.active {
+      border-color: var(--color-accent);
+      background: var(--color-surface-2);
+      box-shadow: inset 0 2px 0 var(--color-accent);
+    }
+
+    .kit-tab-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-family: var(--font-mono);
+      padding: 2px 6px;
+      border: 1px solid var(--color-border-warm);
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .kit-tab-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .kit-tab-price {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+    }
+
+    .stack-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .stack-layout {
+        grid-template-columns: 1.3fr 0.7fr;
+      }
+    }
+
+    .stack-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stack-item {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      transition: border-color 0.15s;
+    }
+
+    .stack-item:hover {
+      border-color: var(--color-accent);
+    }
+
+    .stack-level {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .stack-item h4 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stack-item p {
+      font-size: 12px;
+      color: var(--color-text-muted);
+    }
+
+    .stack-anchor {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--color-text-dark);
+      white-space: nowrap;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .stack-anchor strong {
+      display: block;
+      color: var(--color-text);
+      font-size: 14px;
+      text-decoration: line-through;
+      text-decoration-color: var(--color-error);
+    }
+
+    .price-box {
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border-warm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-anchor-total {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 18px;
+    }
+
+    .price-anchor-total span {
+      display: block;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-text-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .price-anchor-total s {
+      font-size: 22px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      text-decoration-color: var(--color-error);
+    }
+
+    .price-shock-label {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-success);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .price-installment {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .price-installment small {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-accent);
+      letter-spacing: 0;
+    }
+
+    .price-pix {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--color-info);
+      margin-bottom: 18px;
+    }
+
+    .price-meta-list {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ─── BLOCK 05: SOCIAL PROOF ──────────────────── */
+    .proof-lead {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      text-transform: uppercase;
+      line-height: 1.15;
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .proof-lead span {
+      color: var(--color-accent);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .proof-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .proof-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s;
+    }
+
+    .proof-card:hover {
+      border-color: var(--color-accent);
+    }
+
+    .proof-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+    }
+
+    .proof-stars {
+      color: var(--color-processing);
+      letter-spacing: 2px;
+    }
+
+    .proof-verified {
+      color: var(--color-success);
+      border: 1px solid rgba(40, 200, 64, 0.35);
+      padding: 2px 6px;
+    }
+
+    .proof-quote {
+      font-size: 13px;
+      color: var(--color-text);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .proof-quote strong {
+      color: var(--color-info);
+    }
+
+    .proof-ba {
+      border-top: 1px solid var(--color-border);
+      padding-top: 12px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .proof-ba-box {
+      padding: 8px;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+    }
+
+    .proof-ba-box span {
+      display: block;
+      color: var(--color-text-dark);
+      margin-bottom: 2px;
+    }
+
+    .proof-ba-box.after span {
+      color: var(--color-success);
+    }
+
+    .proof-author {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .proof-role {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--color-text-dark);
+    }
+
+    /* ─── BLOCK 06: TRANSFORMATION ────────────────── */
+    .transform-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .transform-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .qs-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 24px;
+      transition: border-color 0.15s;
+    }
+
+    .qs-card:hover {
+      border-color: var(--color-accent);
+    }
+
+    .qs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .qs-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--color-accent);
+      opacity: 0.4;
+      font-family: var(--font-mono);
+      line-height: 1;
+    }
+
+    .qs-stage {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--color-info);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 2px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .qs-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .qs-desc {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── BLOCK 07: SECONDARY CTA ─────────────────── */
+    .crossroads {
+      background:
+        radial-gradient(ellipse 65% 90% at 50% 50%,
+          rgba(0, 64, 255, 0.14) 0%,
+          transparent 70%);
+      text-align: center;
+    }
+
+    .avatar-stack-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 14px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .avatar-stack {
+      display: flex;
+    }
+
+    .avatar-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--color-surface-3);
+      border: 1px solid var(--color-accent);
+      color: var(--color-text);
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: -6px;
+    }
+
+    .avatar-dot:first-child {
+      margin-left: 0;
+    }
+
+    .avatar-text {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .crossroads h2 {
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      text-transform: uppercase;
+      max-width: 840px;
+      margin: 0 auto 18px;
+    }
+
+    .crossroads h2 span {
+      background: var(--color-accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .crossroads p {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    /* ─── BLOCK 08: FOOTER ────────────────────────── */
+    .footer {
+      padding: 48px 24px;
+      background: var(--color-surface);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 20px;
+    }
+
+    .footer-brand-desc {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      max-width: 420px;
+      margin-top: 8px;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-legal button {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .footer-legal button:hover {
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    .footer-disclaimer {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--color-text-dark);
+      line-height: 1.7;
+    }
+
+    /* ─── MODAL & TOAST ───────────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-accent);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--color-surface-2);
+      border-bottom: 1px solid var(--color-border);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 22px;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-accent);
+      padding: 10px 20px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--color-accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP NAV -->
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="#hero" class="topnav-logo">
+        Ordem<span>.</span>
+        <span class="topnav-badge">
+          <span class="dot"></span>
+          LOTE V4 // PRO-SPEC
+        </span>
+      </a>
+      <nav class="topnav-links">
+        <a href="#success" class="topnav-link">Reserva</a>
+        <a href="#problem" class="topnav-link">Diagnóstico</a>
+        <a href="#offer" class="topnav-link">Oferta</a>
+        <a href="#proof" class="topnav-link">Provas</a>
+        <a href="#transformation" class="topnav-link">Evolução</a>
+      </nav>
+      <a href="#offer" class="topnav-cta">GARANTIR KIT →</a>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ══════════════════════════════════════
+         01 — HERO (A Primeira Impressão)
+    ══════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-layout">
+        <div>
+          <div class="hero-status">
+            <span class="dot"></span>
+            AVISO DE LOTE // PARA QUEM TREINA NO LIMITE E RECUSA TECIDO ENCHARCADO
+          </div>
+          <h1>DOMINE O JOGO<br><span class="dim">4°C MAIS SECO</span></h1>
+          <p class="hero-sub">
+            Como manter mobilidade explosiva do minuto 1 aos 90 sem camisa pesada, sem assadura e sem pagar R$ 449 por um logotipo — usando <strong>malha AeroDry-3D 118g</strong> com costura ultrassônica termoselada.
+          </p>
+          <div class="hero-actions">
+            <a href="#offer" class="btn-primary">
+              QUERO MINHA CAMISA PRO-SPEC AGORA →
+            </a>
+            <a href="#problem" class="btn-secondary">
+              VER POR QUE TECIDO COMUM FALHA ⊡
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-item stars">4.9/5 — +14.800 ATLETAS EQUIPADOS</span>
+            <span class="hero-meta-item">GARANTIA BLINDADA 30 DIAS</span>
+            <span class="hero-meta-item">ENVIO IMEDIATO BRASIL</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-topbar">
+            <span>UNIT // ORDEM_PRO_SPEC_V4</span>
+            <span class="stage-status"><span class="dot"></span>THERMAL: OPTIMAL</span>
+          </div>
+          <div class="hero-img-wrap">
+            <img src="./assets/hero-jersey.jpg" alt="Camisa Esportiva ORDEM Pro-Spec V4 Obsidian Cobalt">
+            <span class="hero-rotate-hint">360° // HOVER</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <div class="telemetry-label">PESO SECO</div>
+              <div class="telemetry-val">118<span>g</span></div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">FLUXO DE AR</div>
+              <div class="telemetry-val">98.4<span>%</span></div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-label">SECAGEM</div>
+              <div class="telemetry-val">4m12<span>s</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         02 — SUCCESS (Condicional / Pós-captura)
+    ══════════════════════════════════════ -->
+    <section class="section" id="success">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-index">02</span>
+          <h2 class="section-title">Reserva &amp; Entregáveis do Lote</h2>
+          <span class="section-desc">// pós-seleção &amp; blindagem</span>
+        </div>
+
+        <div class="success-grid">
+          <div class="lock-panel">
+            <span class="panel-tag">// CONFIGURADOR RÁPIDO DE RESERVA</span>
+
+            <div class="control-group">
+              <span class="control-label">01. Escolha a Cor Base</span>
+              <div class="chip-row" id="colorChips">
+                <button type="button" class="spec-chip active" data-color="Obsidian Cobalt">Obsidian Cobalt</button>
+                <button type="button" class="spec-chip" data-color="Stealth Graphite">Stealth Graphite</button>
+                <button type="button" class="spec-chip" data-color="Arctic Cyan">Arctic Cyan</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">02. Escolha seu Tamanho Anatômico</span>
+              <div class="chip-row" id="sizeChips">
+                <button type="button" class="spec-chip" data-size="P">P</button>
+                <button type="button" class="spec-chip active" data-size="M">M</button>
+                <button type="button" class="spec-chip" data-size="G">G</button>
+                <button type="button" class="spec-chip" data-size="GG">GG</button>
+                <button type="button" class="spec-chip" data-size="XG">XG</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">03. Seu E-mail para Travar Código do Lote</span>
+              <input type="email" id="lockEmail" class="spec-input" placeholder="atleta@seuemail.com">
+            </div>
+
+            <button type="button" class="btn-primary" style="width:100%" onclick="confirmReservation()">
+              SIM, QUERO TRAVAR MINHA PRO-SPEC AGORA →
+            </button>
+          </div>
+
+          <div class="success-panel" id="successPanel">
+            <div>
+              <div class="success-header">
+                <div class="success-check">✓</div>
+                <div>
+                  <div class="success-kicker" id="successKicker">CHECK DE GARANTIA // CONFIGURAÇÃO PRONTA</div>
+                  <h3 class="success-title" id="successHeadline">
+                    A MELHOR DECISÃO DO SEU ANO PARA TREINAR LEVE E SEM ATRITO.
+                  </h3>
+                </div>
+              </div>
+
+              <ul class="deliverable-list">
+                <li>
+                  <span class="chk">[✓]</span>
+                  <span><strong>Unidade Configurada:</strong> ORDEM Pro-Spec V4 (<span id="selectedSpecText">Obsidian Cobalt · Tam M</span>) em malha AeroDry-3D 118g.</span>
+                </li>
+                <li>
+                  <span class="chk">[✓]</span>
+                  <span><strong>Costura Ultrassônica Zero-Assadura:</strong> Junções termoseladas a laser que eliminam fricção na clavícula e axilas.</span>
+                </li>
+                <li>
+                  <span class="chk">[✓]</span>
+                  <span><strong>Garantia Blindada 30 Dias:</strong> Vestiu no treino, não secou 3x mais rápido ou errou no tamanho? Trocamos ou devolvemos 100%.</span>
+                </li>
+                <li>
+                  <span class="chk">[✓]</span>
+                  <span><strong>Bônus Imediato no Lote:</strong> Manual Digital Protocolo Zero-Desgaste + Prioridade de Despacho em 24h úteis.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="success-footer-meta">
+              <span id="reservationCode">STATUS: AGUARDANDO CONFIRMAÇÃO</span>
+              <span style="color:var(--color-info)">ESTOQUE LOTE V4: 17 UNIDADES</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         03 — PROBLEM-AGITATE (Faca na Ferida)
+    ══════════════════════════════════════ -->
+    <section class="section" id="problem">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-index">03</span>
+          <h2 class="section-title">Por Que Suas Camisas Falham</h2>
+          <span class="section-desc">// diagnóstico de campo</span>
+        </div>
+
+        <div class="problem-grid">
+          <article class="problem-card">
+            <div class="problem-code">ERR_01 // EFEITO ESPONJA</div>
+            <h3>Peso Morto aos 15 Minutos</h3>
+            <p>
+              O poliéster comum de shopping absorve suor em vez de expulsar. Em 15 minutos sua camisa ganha até <strong>400g de líquido</strong>, gruda nas costas e trava a rotação dos seus ombros na arrancada.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-code">ERR_02 // ATRITO &amp; ODOR</div>
+            <h3>Assadura e Cheiro Impregnado</h3>
+            <p>
+              Costuras grossas lixam a pele a cada sprint. Pior: a trama fechada prende bactérias no tecido — mesmo lavando com amaciante, <strong>basta esquentar 5 minutos que o mau cheiro volta</strong>.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-code">ERR_03 // DESCARTE RÁPIDO</div>
+            <h3>Gola Frouxa na 4ª Lavagem</h3>
+            <p>
+              Você gasta R$ 180+ em camisa de marca ou R$ 90 em réplica genérica e em 30 dias a gola esgarça, o tecido cria bolinhas e <strong>o caimento vira um saco sem forma</strong>.
+            </p>
+          </article>
+        </div>
+
+        <div class="agitate-box">
+          <div class="agitate-label">// O CUSTO OCULTO DE IGNORAR ISSO</div>
+          <p>
+            O prejuízo real não é só jogar dinheiro fora todo trimestre comprando camisas descartáveis. <strong>É entrar em campo desconfortável</strong>, perder explosão no segundo tempo carregando pano molhado e sentir o seu próprio uniforme drenando sua concentração enquanto você tenta bater seu recorde.
+          </p>
+        </div>
+
+        <div class="pivot-panel">
+          <div class="pivot-copy">
+            <span class="panel-tag">// A VIRADA TÊXTIL</span>
+            <h3>E SE VOCÊ TREINASSE COM A MESMA ENGENHARIA DAS ELITES — <span>SEM PAGAR R$ 449 POR UM LOGO?</span></h3>
+            <p>
+              A <strong>ORDEM Pro-Spec V4</strong> usa canais hidrofóbicos em 3D que empurram o suor da pele para fora em segundos, mantendo a fibra em 118g do aquecimento ao apito final.
+            </p>
+            <div>
+              <a href="#offer" class="btn-primary">QUERO ELIMINAR O PESO DE SUOR HOJE →</a>
+            </div>
+          </div>
+          <div class="pivot-media">
+            <img src="./assets/fabric-tech.jpg" alt="Close macro da malha AeroDry-3D com micro-canais de ventilação">
+            <div class="pivot-media-tag">AERODRY-3D // COSTURA TERMOSELADA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         04 — VALUE STACK (A Oferta Irresistível)
+    ══════════════════════════════════════ -->
+    <section class="section" id="offer">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-index">04</span>
+          <h2 class="section-title">A Oferta Irresistível</h2>
+          <span class="section-desc">// stack de valor &amp; lote fundador</span>
+        </div>
+
+        <div class="kit-tabs" id="kitTabs">
+          <button type="button" class="kit-tab" data-kit="solo">
+            <span class="kit-tab-badge">ENTRADA</span>
+            <div class="kit-tab-title">1x Camisa Pro-Spec V4</div>
+            <div class="kit-tab-price">R$ 147,00 à vista · 12x R$ 14,70</div>
+          </button>
+          <button type="button" class="kit-tab active" data-kit="duplo">
+            <span class="kit-tab-badge">★ MAIS ESCOLHIDO · 68% OFF</span>
+            <div class="kit-tab-title">Kit Duplo Pro + Bônus Completo</div>
+            <div class="kit-tab-price">R$ 247,00 à vista · 12x R$ 24,70</div>
+          </button>
+          <button type="button" class="kit-tab" data-kit="time">
+            <span class="kit-tab-badge">TIME / ASSESSORIA</span>
+            <div class="kit-tab-title">Pack 5x Pro-Spec + 5 Kits Bônus</div>
+            <div class="kit-tab-price">R$ 547,00 à vista · 12x R$ 54,70</div>
+          </button>
+        </div>
+
+        <div class="stack-layout">
+          <div class="stack-items">
+            <div class="stack-item">
+              <div>
+                <div class="stack-level">NÍVEL 01 // PEÇA PRINCIPAL</div>
+                <h4>Camisa Oficial ORDEM Pro-Spec V4 (AeroDry-3D 118g)</h4>
+                <p>Malha microperfurada por zonas de calor, proteção solar UV50+ e secagem 3x mais rápida.</p>
+              </div>
+              <div class="stack-anchor">
+                Valor Real
+                <strong>R$ 289,00</strong>
+              </div>
+            </div>
+
+            <div class="stack-item">
+              <div>
+                <div class="stack-level">NÍVEL 02 // ROTAÇÃO DE TREINO</div>
+                <h4 id="stackItem2Title">2ª Camisa Pro-Spec V4 (Cor Alternativa à Escolha)</h4>
+                <p id="stackItem2Desc">Alterne entre jogo, corrida e academia sem jamais vestir peça úmida ou repetida.</p>
+              </div>
+              <div class="stack-anchor">
+                Valor Real
+                <strong id="stackItem2Val">R$ 289,00</strong>
+              </div>
+            </div>
+
+            <div class="stack-item">
+              <div>
+                <div class="stack-level">NÍVEL 03 // BÔNUS DE CAMPO</div>
+                <h4>Par de Meiões Pro-Grip + Bag Térmica Impermeável</h4>
+                <p>Tração plantar antiderrapante dentro do calçado + compartimento selado pós-treino.</p>
+              </div>
+              <div class="stack-anchor">
+                Valor Real
+                <strong>R$ 118,00</strong>
+              </div>
+            </div>
+
+            <div class="stack-item">
+              <div>
+                <div class="stack-level">NÍVEL 04 // BLINDAGEM TOTAL</div>
+                <h4>Garantia Incondicional 30D + Protocolo Zero-Desgaste</h4>
+                <p>Troca imediata por tamanho sem custo + guia técnico para manter a peça nova por anos.</p>
+              </div>
+              <div class="stack-anchor">
+                Valor Real
+                <strong>R$ 79,00</strong>
+              </div>
+            </div>
+          </div>
+
+          <aside class="price-box">
+            <div>
+              <div class="price-anchor-total">
+                <span>Valor Total dos Itens Separados</span>
+                <s id="offerTotalAnchor">R$ 775,00</s>
+              </div>
+
+              <div class="price-shock-label" id="offerDiscountBadge">// CHOQUE DE LOTE · ECONOMIA DE R$ 528,00</div>
+              <div class="price-installment" id="offerInstallment">
+                <small>12x de</small> R$ 24,70
+              </div>
+              <div class="price-pix" id="offerPix">
+                ou R$ 247,00 à vista no PIX (Frete Grátis)
+              </div>
+
+              <button type="button" class="btn-primary" style="width:100%" onclick="openCheckoutModal()">
+                SIM, QUERO GARANTIR MEU KIT AGORA →
+              </button>
+            </div>
+
+            <div class="price-meta-list">
+              <span>■ TAMANHO SELECIONADO: <strong id="offerSizeEcho" style="color:var(--color-text)">M</strong></span>
+              <span>■ COR SELECIONADA: <strong id="offerColorEcho" style="color:var(--color-text)">Obsidian Cobalt</strong></span>
+              <span style="color:var(--color-success)">■ GARANTIA DE 30 DIAS EM CAMPO</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         05 — SOCIAL PROOF (A Prova do Crime)
+    ══════════════════════════════════════ -->
+    <section class="section" id="proof">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-index">05</span>
+          <h2 class="section-title">A Prova do Crime</h2>
+          <span class="section-desc">// relatórios antes &amp; depois</span>
+        </div>
+
+        <h3 class="proof-lead">
+          FIM DA TEORIA. VEJA OS NÚMEROS DE QUEM TROCOU A CAMISA COMUM PELA <span>ORDEM PRO-SPEC</span>.
+        </h3>
+
+        <div class="proof-grid">
+          <article class="proof-card">
+            <div>
+              <div class="proof-top">
+                <span class="proof-stars">★★★★★</span>
+                <span class="proof-verified">COMPRA VERIFICADA</span>
+              </div>
+              <p class="proof-quote">
+                "Eu sofria com assadura na clavícula depois dos 10km e achava que camisa abaixo de R$ 350 não prestava. Fechei minha meia-maratona com a Pro-Spec leve do início ao fim — <strong>0 assaduras em 14 treinos seguidos</strong>."
+              </p>
+            </div>
+            <div>
+              <div class="proof-ba">
+                <div class="proof-ba-box">
+                  <span>ANTES</span>
+                  Assadura nos 10km
+                </div>
+                <div class="proof-ba-box after">
+                  <span>DEPOIS</span>
+                  0 atrito em 21km
+                </div>
+              </div>
+              <div class="proof-author">Rafael Mendes</div>
+              <div class="proof-role">Corredor &amp; Peladeiro · São Paulo, SP</div>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <div>
+              <div class="proof-top">
+                <span class="proof-stars">★★★★★</span>
+                <span class="proof-verified">COMPRA VERIFICADA</span>
+              </div>
+              <p class="proof-quote">
+                "As camisas do nosso time ficavam pesadas no 2º tempo e desbotavam em 1 mês. Pegamos 12 unidades da ORDEM: <strong>após 22 jogos e mais de 25 lavagens, nenhuma gola cedeu e o tecido continua igual ao dia 1</strong>."
+              </p>
+            </div>
+            <div>
+              <div class="proof-ba">
+                <div class="proof-ba-box">
+                  <span>ANTES</span>
+                  Gola frouxa em 30d
+                </div>
+                <div class="proof-ba-box after">
+                  <span>DEPOIS</span>
+                  22 jogos intacta
+                </div>
+              </div>
+              <div class="proof-author">Lucas Ferreira</div>
+              <div class="proof-role">Capitão Liga Amadora · Belo Horizonte, MG</div>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <div>
+              <div class="proof-top">
+                <span class="proof-stars">★★★★★</span>
+                <span class="proof-verified">COMPRA VERIFICADA</span>
+              </div>
+              <p class="proof-quote">
+                "Tenho 1,86m e toda camisa ou ficava curta na barra ou larga igual barraca. O corte anatômico ajustou no ombro sem prender o movimento — <strong>meu treino de 75 min termina sem aquela poça nas costas</strong>."
+              </p>
+            </div>
+            <div>
+              <div class="proof-ba">
+                <div class="proof-ba-box">
+                  <span>ANTES</span>
+                  Corte largo &amp; úmido
+                </div>
+                <div class="proof-ba-box after">
+                  <span>DEPOIS</span>
+                  75 min seco &amp; firme
+                </div>
+              </div>
+              <div class="proof-author">Thiago Nogueira</div>
+              <div class="proof-role">Treino Híbrido · Curitiba, PR</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         06 — TRANSFORMATION (O Futuro Inevitável)
+    ══════════════════════════════════════ -->
+    <section class="section" id="transformation">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-index">06</span>
+          <h2 class="section-title">O Futuro Inevitável</h2>
+          <span class="section-desc">// evolução da sua rotina</span>
+        </div>
+
+        <div class="transform-grid">
+          <div class="qs-card">
+            <div class="qs-head">
+              <span class="qs-num">01</span>
+              <span class="qs-stage">QUICK WIN · 2 A 7 DIAS</span>
+            </div>
+            <h3 class="qs-title">Primeiro Treino Sem Peso Nas Costas</h3>
+            <p class="qs-desc">
+              Logo na primeira semana você percebe o tecido expulsando o vapor de calor antes do suor acumular. Você termina o último tiro leve e sem pele irritada.
+            </p>
+          </div>
+
+          <div class="qs-card">
+            <div class="qs-head">
+              <span class="qs-num">02</span>
+              <span class="qs-stage">COMPOUND · 4 A 6 SEMANAS</span>
+            </div>
+            <h3 class="qs-title">Rotina Limpa e Sem Odor Residual</h3>
+            <p class="qs-desc">
+              Alternando suas peças do Kit Duplo, a fibra hidrofóbica seca em minutos no varal e não retém bactérias. Toda sessão começa com sensação de camisa nova.
+            </p>
+          </div>
+
+          <div class="qs-card">
+            <div class="qs-head">
+              <span class="qs-num">03</span>
+              <span class="qs-stage">ADVANTAGE · VANTAGEM DESLEAL</span>
+            </div>
+            <h3 class="qs-title">Presença Atlética Dentro e Fora de Campo</h3>
+            <p class="qs-desc">
+              Corte estruturado no peitoral e ombros que funciona no campo, na pista ou no pós-treino na cidade — zero cara de uniforme genérico ou pano gasto.
+            </p>
+          </div>
+
+          <div class="qs-card">
+            <div class="qs-head">
+              <span class="qs-num">04</span>
+              <span class="qs-stage">10X · RESULTADO EXPONENCIAL</span>
+            </div>
+            <h3 class="qs-title">Fim Definitivo das Camisas Descartáveis</h3>
+            <p class="qs-desc">
+              Você aposenta de vez o ciclo de gastar dinheiro em peças que rasgam ou desbotam em um mês e constrói um arsenal de alto rendimento que acompanha sua evolução ano após ano.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         07 — SECONDARY CTA (A Última Chance)
+    ══════════════════════════════════════ -->
+    <section class="section crossroads" id="cta-final">
+      <div class="section-inner">
+        <div class="avatar-stack-wrap">
+          <div class="avatar-stack">
+            <span class="avatar-dot">RM</span>
+            <span class="avatar-dot">LF</span>
+            <span class="avatar-dot">TN</span>
+            <span class="avatar-dot">GS</span>
+            <span class="avatar-dot">+</span>
+          </div>
+          <span class="avatar-text">JUNTE-SE A +14.800 ATLETAS QUE JÁ ABANDONARAM O TECIDO ENCHARCADO</span>
+        </div>
+
+        <h2>
+          VOCÊ VAI CONTINUAR TREINANDO ENCHARCADO AMANHÃ, OU VAI GARANTIR SUA <span>PRO-SPEC HOJE</span> POR MENOS DE R$ 0,68/DIA?
+        </h2>
+
+        <p>
+          // Lote V4 com 68% OFF + Meiões Pro-Grip + Bag Térmica + Garantia Blindada de 30 Dias. Sem risco no tamanho ou no desempenho.
+        </p>
+
+        <button type="button" class="btn-primary" onclick="openCheckoutModal()">
+          SIM, EU ESCOLHO TREINAR LEVE E GARANTIR MEU KIT AGORA →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       08 — FOOTER (A Base Confiável)
+  ══════════════════════════════════════ -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <a href="#hero" class="topnav-logo" style="border-right:none;padding:0;height:auto;">
+            Ordem<span>.</span> Athletics
+          </a>
+          <p class="footer-brand-desc">
+            Engenharia têxtil de alta performance projetada para atletas que exigem termorregulação ativa, costuras sem atrito e durabilidade real de campo.
+          </p>
+        </div>
+
+        <div class="footer-legal">
+          <button type="button" onclick="openLegalModal('termos')">Termos de Uso</button>
+          <button type="button" onclick="openLegalModal('privacidade')">Políticas de Privacidade</button>
+          <button type="button" onclick="openLegalModal('garantia')">Trocas &amp; Garantia 30D</button>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer">
+        AVISO DE RESULTADOS (DISCLAIMER): Os dados de conforto térmico, secagem e durabilidade refletem testes internos em malha AeroDry-3D e relatos individuais de clientes; a percepção pessoal pode variar conforme temperatura ambiente, umidade e intensidade do exercício. Este site não tem afiliação, patrocínio ou vínculo com federações esportivas, clubes ou ligas terceiras. © 2026 ORDEM Athletics — Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CHECKOUT / LEGAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modalTitle">// CHECKOUT SEGURO</span>
+        <button type="button" class="modal-close" onclick="closeModal()">FECHAR [ESC]</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">// RESERVA ATUALIZADA</div>
+
+  <script>
+    const state = {
+      color: 'Obsidian Cobalt',
+      size: 'M',
+      kit: 'duplo',
+      confirmed: false
+    };
+
+    const kits = {
+      solo: {
+        name: '1x Camisa ORDEM Pro-Spec V4',
+        anchor: 'R$ 368,00',
+        installment: '<small>12x de</small> R$ 14,70',
+        pix: 'ou R$ 147,00 à vista no PIX (Economia R$ 221,00)',
+        badge: '// ECONOMIA DE R$ 221,00 · 60% OFF',
+        item2Title: 'Bônus Exclusivo: Guia Protocolo Zero-Desgaste',
+        item2Desc: 'Instruções de conservação térmica para manter a elasticidade por 100+ lavagens.',
+        item2Val: 'R$ 79,00'
+      },
+      duplo: {
+        name: 'Kit Duplo Pro-Spec V4 + Bônus Completo',
+        anchor: 'R$ 775,00',
+        installment: '<small>12x de</small> R$ 24,70',
+        pix: 'ou R$ 247,00 à vista no PIX (Frete Grátis)',
+        badge: '// CHOQUE DE LOTE · ECONOMIA DE R$ 528,00',
+        item2Title: '2ª Camisa Pro-Spec V4 (Cor Alternativa à Escolha)',
+        item2Desc: 'Alterne entre jogo, corrida e academia sem jamais vestir peça úmida ou repetida.',
+        item2Val: 'R$ 289,00'
+      },
+      time: {
+        name: 'Pack Time 5x Pro-Spec V4 + 5 Kits Bônus',
+        anchor: 'R$ 1.890,00',
+        installment: '<small>12x de</small> R$ 54,70',
+        pix: 'ou R$ 547,00 à vista no PIX (Sai a R$ 109,40 cada)',
+        badge: '// PACK EQUIPE · ECONOMIA DE R$ 1.343,00',
+        item2Title: '4 Camisas Extras Pro-Spec V4 (Grade Mista P ao XG)',
+        item2Desc: 'Uniformize seu grupo de treino ou equipe com o mesmo padrão térmico profissional.',
+        item2Val: 'R$ 1.156,00'
+      }
+    };
+
+    function syncSpecUI() {
+      const text = `${state.color} · Tam ${state.size}`;
+      document.getElementById('selectedSpecText').textContent = text;
+      document.getElementById('offerSizeEcho').textContent = state.size;
+      document.getElementById('offerColorEcho').textContent = state.color;
+    }
+
+    document.querySelectorAll('#colorChips .spec-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#colorChips .spec-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.color = btn.dataset.color;
+        syncSpecUI();
+        showToast('COR SELECIONADA: ' + state.color);
+      });
+    });
+
+    document.querySelectorAll('#sizeChips .spec-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sizeChips .spec-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.size = btn.dataset.size;
+        syncSpecUI();
+        showToast('TAMANHO SELECIONADO: ' + state.size);
+      });
+    });
+
+    document.querySelectorAll('#kitTabs .kit-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#kitTabs .kit-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.kit = tab.dataset.kit;
+        const k = kits[state.kit];
+        document.getElementById('offerTotalAnchor').textContent = k.anchor;
+        document.getElementById('offerDiscountBadge').textContent = k.badge;
+        document.getElementById('offerInstallment').innerHTML = k.installment;
+        document.getElementById('offerPix').textContent = k.pix;
+        document.getElementById('stackItem2Title').textContent = k.item2Title;
+        document.getElementById('stackItem2Desc').textContent = k.item2Desc;
+        document.getElementById('stackItem2Val').textContent = k.item2Val;
+        showToast('KIT ATIVO: ' + k.name);
+      });
+    });
+
+    function confirmReservation() {
+      const emailInput = document.getElementById('lockEmail');
+      const email = emailInput.value.trim();
+      const panel = document.getElementById('successPanel');
+      const code = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+
+      state.confirmed = true;
+      panel.classList.add('confirmed');
+      document.getElementById('successKicker').textContent = 'RESERVA CONFIRMADA // PROTOCOLO ' + code;
+      document.getElementById('successHeadline').textContent =
+        'LOTE V4 TRAVADO COM SUCESSO — SUA MELHOR ESCOLHA DE PERFORMANCE.';
+      document.getElementById('reservationCode').textContent =
+        email ? `VINCULADO A: ${email}` : `CÓDIGO ATIVO: ${code}`;
+
+      showToast('RESERVA TRAVADA: ' + code);
+    }
+
+    function openCheckoutModal() {
+      const k = kits[state.kit];
+      document.getElementById('modalTitle').textContent = '// FINALIZAR PEDIDO · ' + k.name;
+      document.getElementById('modalBody').innerHTML = `
+        <div style="border:1px solid rgba(40,200,64,0.4);background:rgba(40,200,64,0.06);padding:12px 14px;margin-bottom:16px;font-family:var(--font-mono);font-size:11px;color:#28C840;">
+          ✓ GARANTIA BLINDADA 30 DIAS ATIVA PARA ${state.color.toUpperCase()} · TAM ${state.size}
+        </div>
+        <p style="margin-bottom:14px;color:var(--color-text);">
+          <strong>Resumo do Pedido:</strong> ${k.name}<br>
+          <span style="font-family:var(--font-mono);color:var(--color-info);font-size:12px;">${k.pix}</span>
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+          <input type="text" id="chkName" class="spec-input" placeholder="Nome completo">
+          <input type="text" id="chkCep" class="spec-input" placeholder="CEP para cálculo de despacho 24h">
+        </div>
+        <button type="button" class="btn-primary" style="width:100%" onclick="completeCheckoutDemo()">
+          CONFIRMAR PEDIDO NO LOTE V4 →
+        </button>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function completeCheckoutDemo() {
+      const name = (document.getElementById('chkName')?.value || '').trim() || 'Atleta';
+      confirmReservation();
+      document.getElementById('modalTitle').textContent = '// PEDIDO REGISTRADO COM SUCESSO';
+      document.getElementById('modalBody').innerHTML = `
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;">
+          <div class="success-check">✓</div>
+          <div>
+            <div style="font-size:11px;font-family:var(--font-mono);color:#28C840;">PEDIDO PRÉ-RESERVADO</div>
+            <strong style="color:var(--color-text);">${name}, sua ORDEM Pro-Spec V4 está garantida no Lote V4.</strong>
+          </div>
+        </div>
+        <p style="margin-bottom:16px;">
+          Todos os detalhes da sua configuração (<strong>${state.color} · Tam ${state.size}</strong>) foram bloqueados no bloco <strong>02 // Reserva &amp; Entregáveis</strong> com prioridade de envio em 24h.
+        </p>
+        <button type="button" class="btn-secondary" style="width:100%" onclick="closeModal()">
+          VOLTAR À PÁGINA
+        </button>
+      `;
+    }
+
+    function openLegalModal(type) {
+      const content = {
+        termos: {
+          title: '// TERMOS DE USO — ORDEM ATHLETICS',
+          body: 'Ao reservar unidades do Lote V4, o cliente concorda com os prazos de despacho de até 24h úteis após confirmação de pagamento e com a política de uso comercial justo (limite de 2 packs de equipe por CPF).'
+        },
+        privacidade: {
+          title: '// POLÍTICA DE PRIVACIDADE (LGPD)',
+          body: 'Seus dados de contato e entrega são criptografados e utilizados exclusivamente para faturamento, emissão de nota fiscal, código de rastreio e atendimento pós-venda, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).'
+        },
+        garantia: {
+          title: '// GARANTIA BLINDADA 30 DIAS & TROCAS',
+          body: 'Você tem 30 dias corridos após o recebimento para testar sua ORDEM Pro-Spec V4 em treino real. Caso o tamanho não fique perfeito ou você não perceba ganho de leveza e ventilação, a primeira troca ou reembolso integral é feito sem custo.'
+        }
+      }[type];
+
+      document.getElementById('modalTitle').textContent = content.title;
+      document.getElementById('modalBody').innerHTML = `<p>${content.body}</p>`;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = '// ' + msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+
+</html>
